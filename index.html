@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HNG Stage 1B — Profile Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0f1a;
+      --surface: #141929;
+      --surface-2: #1a2035;
+      --border: #242d45;
+      --text: #e2e6f4;
+      --text-muted: #7b85a2;
+      --text-dim: #454f6b;
+      --accent: #7c9dff;
+      --accent-2: #a78bfa;
+      --green: #34d399;
+      --radius: 22px;
+      --radius-sm: 12px;
+      --font: 'DM Sans', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 24px 16px;
+      background-image:
+        radial-gradient(ellipse 70% 50% at 15% 5%,  rgba(124,157,255,0.08) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 85% 95%, rgba(167,139,250,0.07) 0%, transparent 55%);
+    }
+
+    /* ── Card ── */
+    article.profile-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    /* ── Banner ── */
+    .card-banner {
+      height: 90px;
+      background: linear-gradient(135deg, #1a2a5e 0%, #2d1b6e 50%, #1a3a4e 100%);
+      position: relative;
+    }
+
+    /* ── Avatar section ── */
+    .avatar-section {
+      padding: 0 28px;
+      position: relative;
+      margin-top: -44px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    figure.avatar-figure { margin: 0; }
+    figure.avatar-figure img {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      border: 3px solid var(--surface);
+      object-fit: cover;
+      display: block;
+      background: var(--surface-2);
+    }
+    figure.avatar-figure figcaption {
+      font-size: 0.75rem; color: var(--text-dim);
+      text-align: center; margin-top: 4px;
+    }
+
+    /* Online indicator */
+    .avatar-wrap { position: relative; display: inline-block; }
+    .online-dot {
+      position: absolute; bottom: 6px; right: 4px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--green); border: 2px solid var(--surface);
+    }
+
+    /* ── Card body ── */
+    .card-body { padding: 16px 28px 28px; }
+
+    /* ── Name & bio ── */
+    header.profile-header { margin-bottom: 16px; }
+    h2.user-name {
+      font-size: 1.35rem; font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.2;
+    }
+    p.user-bio {
+      margin-top: 6px; font-size: 0.9rem;
+      line-height: 1.65; color: var(--text-muted);
+    }
+
+    /* ── Divider ── */
+    .divider { height: 1px; background: var(--border); margin: 18px 0; }
+
+    /* ── Time ── */
+    .time-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+    }
+    .time-label { font-size: 0.8rem; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .time-value {
+      font-size: 0.85rem; font-weight: 700;
+      font-family: var(--font-mono); color: var(--accent);
+      word-break: break-all;
+    }
+
+    /* ── Section headers ── */
+    .section-title {
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 10px;
+    }
+
+    /* ── Social links ── */
+    nav.social-nav ul {
+      list-style: none; display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    nav.social-nav ul li a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 0.83rem; font-weight: 600;
+      text-decoration: none; transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    nav.social-nav ul li a:hover { color: var(--accent); border-color: var(--accent); background: rgba(124,157,255,0.08); }
+    nav.social-nav ul li a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
+
+    /* ── Lists (hobbies / dislikes) ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    section.list-section ul {
+      list-style: none; display: flex; flex-direction: column; gap: 6px;
+    }
+    section.list-section ul li {
+      font-size: 0.85rem; color: var(--text-muted); font-weight: 500;
+      display: flex; align-items: center; gap: 8px;
+    }
+    section.list-section ul li::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+    }
+    .hobbies-section ul li::before { background: var(--accent); }
+    .dislikes-section ul li::before { background: #ff6b6b; }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .card-body { padding: 14px 18px 22px; }
+      .avatar-section { padding: 0 18px; }
+      h2.user-name { font-size: 1.15rem; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 600px) {
+      .two-col { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<article
+  class="profile-card"
+  data-testid="test-profile-card"
+  aria-label="User profile card"
+>
+  <!-- Banner -->
+  <div class="card-banner" aria-hidden="true" data-testid="test-card-banner"></div>
+
+  <!-- Avatar -->
+  <div class="avatar-section" data-testid="test-avatar-section">
+    <figure class="avatar-figure" data-testid="test-avatar-figure">
+      <div class="avatar-wrap" data-testid="test-avatar-wrap">
+        <img
+          src="Pic2.jpg"
+          alt="Profile avatar for Ashraf — illustrated character with dark background"
+          data-testid="test-user-avatar"
+          width="88"
+          height="88"
+        />
+        <span class="online-dot" aria-label="Online" title="Online" data-testid="test-online-dot"></span>
+      </div>
+      <figcaption data-testid="test-avatar-caption">Frontend Intern</figcaption>
+    </figure>
+  </div>
+
+  <!-- Card body -->
+  <div class="card-body" data-testid="test-card-body">
+
+    <!-- Name & bio -->
+    <header class="profile-header" data-testid="test-profile-header">
+      <h2 class="user-name" data-testid="test-user-name">
+        Ashraf
+      </h2>
+      <p class="user-bio" data-testid="test-user-bio">
+        Frontend developer passionate about accessibility, clean UI, and writing
+        code that works for everyone. Currently levelling up at HNG Internship 14.
+      </p>
+    </header>
+
+    <div class="divider" data-testid="test-divider-1"></div>
+
+    <!-- Current time in ms -->
+    <div class="time-row" aria-label="Current epoch time in milliseconds" data-testid="test-time-row">
+      <span class="time-label" data-testid="test-time-label">Now (ms)</span>
+      <span
+        id="time-display"
+        class="time-value"
+        data-testid="test-user-time"
+        aria-live="polite"
+        aria-atomic="true"
+      ></span>
+    </div>
+
+    <div class="divider" data-testid="test-divider-2"></div>
+
+    <!-- Social links -->
+    <p class="section-title" data-testid="test-section-title-connect">Connect</p>
+    <nav
+      class="social-nav"
+      aria-label="Social media links"
+      data-testid="test-user-social-links"
+    >
+      <ul role="list">
+        <li>
+          <a
+            href="https://x.com/ashraf_amyn_"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="test-user-social-twitter"
+            aria-label="Twitter profile (opens in new tab)"
+          >
+            🐦 Twitter
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://github.com/tapetal"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="test-user-social-github"
+            aria-label="GitHub profile (opens in new tab)"
+          >
+            🐙 GitHub
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.linkedin.com/in/ashraf-aminu-a81310251"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="test-user-social-linkedin"
+            aria-label="LinkedIn profile (opens in new tab)"
+          >
+            💼 LinkedIn
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="divider" data-testid="test-divider-3"></div>
+
+    <!-- Hobbies & Dislikes -->
+    <div class="two-col" data-testid="test-hobbies-dislikes-container">
+      <section
+        class="list-section hobbies-section"
+        aria-label="Hobbies"
+        data-testid="test-user-hobbies"
+      >
+        <p class="section-title" data-testid="test-section-title-hobbies">Hobbies</p>
+        <ul role="list" data-testid="test-hobbies-list">
+          <li data-testid="test-hobby-1">Building UIs</li>
+          <li data-testid="test-hobby-2">Playing Football</li>
+          <li data-testid="test-hobby-3">Gaming</li>
+          <li data-testid="test-hobby-4">Reading tech blogs</li>
+        </ul>
+      </section>
+
+      <section
+        class="list-section dislikes-section"
+        aria-label="Dislikes"
+        data-testid="test-user-dislikes"
+      >
+        <p class="section-title" data-testid="test-section-title-dislikes">Dislikes</p>
+        <ul role="list" data-testid="test-dislikes-list">
+          <li data-testid="test-dislike-1">Inaccessible websites</li>
+          <li data-testid="test-dislike-2">Slow load times</li>
+          <li data-testid="test-dislike-3">No dark mode</li>
+          <li data-testid="test-dislike-4">Vague error messages</li>
+        </ul>
+      </section>
+    </div>
+
+  </div>
+</article>
+
+<script>
+  const timeDisplay = document.getElementById('time-display');
+
+  function updateTime() {
+    timeDisplay.textContent = Date.now().toString();
+  }
+
+  updateTime();
+  setInterval(updateTime, 1000);
+</script>
+
+</body>
+</html>
